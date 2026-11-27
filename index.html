@@ -150,6 +150,11 @@ const menu = {
 
     // --- Initialization ---
     window.onload = function() {
+        if (localStorage.getItem('menu_version') !== MENU_VERSION) {
+            localStorage.removeItem('custom_exercises');
+            localStorage.setItem('menu_version', MENU_VERSION);
+        }
+        
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('date').value = today;
 
