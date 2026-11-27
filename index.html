@@ -229,13 +229,15 @@ const menu = {
         exerciseSelect.innerHTML = '<option value="" disabled>請選擇動作</option>'; 
         
         // 1. 取得預設動作
-        let exercises = [...menu[muscle]];
-        
-        // 2. 從 localStorage 撈取自訂動作並合併
-        let customMenu = JSON.parse(localStorage.getItem('custom_exercises') || "{}");
-        if (customMenu[muscle]) {
-            exercises = exercises.concat(customMenu[muscle]);
-        }
+        let defaultExercises = menu[muscle] || [];
+        
+        // 2. 從 localStorage 撈取自訂動作並過濾掉已存在於預設清單的項目
+        let customMenu = JSON.parse(localStorage.getItem('custom_exercises') || "{}");
+        let customExercises = customMenu[muscle] || [];
+        
+        // 2.1 合併並去重（預設清單優先，後面才接真正額外自訂的動作）
+        let exercises = [...new Set([...defaultExercises, ...customExercises])];
+        
 
         // 3. 渲染所有動作到下拉選單
         exercises.forEach(ex => {
