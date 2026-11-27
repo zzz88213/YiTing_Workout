@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workout-tracker-v3.1';
+const CACHE_NAME = 'workout-tracker-v3.2';
 const urlsToCache = [
   './index.html',
   './manifest.json',
